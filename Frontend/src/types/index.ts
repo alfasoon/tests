@@ -20,7 +20,7 @@ export interface User {
 
 export type UserRoleKey = keyof typeof UserRole;
 
-export type MenuItemsMapKey = UserRoleKey | "Shared" | "Public";
+export type MenuItemsMapKey = UserRoleKey | "Shared" | "Public" | "AllRoutes";
 
 export interface IdNameGeneric<T> {
     id: string;

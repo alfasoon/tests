@@ -26,7 +26,7 @@ const Login: FC = () => {
   const accessToken = localStorage.getItem("access-token");
   const isLoggedIn = !isEmptyToken(accessToken);
 
-  if (isLoggedIn) return <Navigate to="/me" replace state={{ from: location.pathname }} />;
+  if (isLoggedIn) return <Navigate to="/me/dashboard" replace state={{ from: location.pathname }} />;
 
   return (
     <LoginProvider>

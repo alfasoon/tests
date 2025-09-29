@@ -60,6 +60,7 @@
     "dev": "nodemon",
     "start": "node --loader ts-node/esm --experimental-specifier-resolution=node build/app.js",
     "build": "tsc",
+    "seed": "node --loader ts-node/esm --experimental-specifier-resolution=node src/seeders/runSeeder.ts",
     "prepare": "cd .. && husky install Backend/.husky"
   },
   "author": "",

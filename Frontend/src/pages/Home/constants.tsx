@@ -16,6 +16,7 @@ import Groups3Icon from '@mui/icons-material/Groups3';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import PendingActionsIcon from '@mui/icons-material/PendingActions';
 import IntegrationInstructionsIcon from '@mui/icons-material/IntegrationInstructions';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 const panelButtonIconSx: SxProps = {
   width: 48,
   height: 48,
@@ -23,10 +24,16 @@ const panelButtonIconSx: SxProps = {
 
 export const panelButtonsForUniversity: PanelButtonProps[] = [
   {
+    link: '/me/dashboard',
+    label: 'Dashboard',
+    Icon: <DashboardIcon sx={panelButtonIconSx} />,
+    bgcolor: blue[500],
+  },
+  {
     link: '/me/training-request',
     label: 'Requests',
     Icon: <PostAddIcon sx={panelButtonIconSx} />,
-    bgcolor: blue[500],
+    bgcolor: pink[500],
   },
   {
     link: '/me/submitted-trainees',
@@ -68,10 +75,16 @@ export const panelButtonsForUniversity: PanelButtonProps[] = [
 
 export const panelButtonsForCompany: PanelButtonProps[] = [
   {
+    link: '/me/dashboard',
+    label: 'Dashboard',
+    Icon: <DashboardIcon sx={panelButtonIconSx} />,
+    bgcolor: blue[500],
+  },
+  {
     link: '/me/training-requests',
     label: 'Training Requests',
     Icon: <FormatListBulletedIcon sx={panelButtonIconSx} />,
-    bgcolor: blue[500],
+    bgcolor: pink[500],
   },
   {
     link: '/me/accepted-requests',
@@ -113,10 +126,16 @@ export const panelButtonsForCompany: PanelButtonProps[] = [
 
 export const panelButtonsForTrainer: PanelButtonProps[] = [
   {
+    link: '/me/dashboard',
+    label: 'Dashboard',
+    Icon: <DashboardIcon sx={panelButtonIconSx} />,
+    bgcolor: blue[500],
+  },
+  {
     link: '/me/evaluation-requests',
     label: 'Evaluation Requests',
     Icon: <IntegrationInstructionsIcon sx={panelButtonIconSx} />,
-    bgcolor: blue[500],
+    bgcolor: green[500],
   },
   {
     link: '/me/trainer-current-trainees',
@@ -146,10 +165,16 @@ export const panelButtonsForTrainer: PanelButtonProps[] = [
 
 export const panelButtonsForStudent: PanelButtonProps[] = [
   {
+    link: '/me/dashboard',
+    label: 'Dashboard',
+    Icon: <DashboardIcon sx={panelButtonIconSx} />,
+    bgcolor: blue[500],
+  },
+  {
     link: '/me/all-training-student',
     label: 'All Trainings',
     Icon: <IntegrationInstructionsIcon sx={panelButtonIconSx} />,
-    bgcolor: blue[500],
+    bgcolor: green[500],
   },
   {
     link: '/me/Progress',
@@ -161,9 +186,15 @@ export const panelButtonsForStudent: PanelButtonProps[] = [
 
 export const panelButtonsForAdmin: PanelButtonProps[] = [
   {
+    link: '/me/dashboard',
+    label: 'Dashboard',
+    Icon: <DashboardIcon sx={panelButtonIconSx} />,
+    bgcolor: blue[500],
+  },
+  {
     link: '/me/processes',
     label: 'Admin Processes',
     Icon: <IntegrationInstructionsIcon sx={panelButtonIconSx} />,
-    bgcolor: blue[500],
+    bgcolor: green[500],
   },
 ];

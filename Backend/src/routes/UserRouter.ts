@@ -9,12 +9,14 @@ const {
   sendResetPassword,
   enterData,
   resetForgottenPassword,
+  updateUser,
 } = userController;
 
 router.post("/user", handleAddUser);
 router.get("/users", getAll);
-router.delete("/user/:username", deleteUserByPK);
 router.post("/sendResetPassword", sendResetPassword);
+router.put("/:username", updateUser);
+router.delete("/:username", deleteUserByPK);
 
 router.use(verifyResetToken);
 router.get("/enterData", enterData); 

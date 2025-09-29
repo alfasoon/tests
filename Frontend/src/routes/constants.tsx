@@ -32,6 +32,11 @@ const sharedMenuItems: IAppMenuItem[] = [
         link: '/me',
         Icon: () => <HomeIcon/>,
     },
+    {
+        label: 'Dashboard',
+        link: '/me/dashboard',
+        Icon: () => <DashboardIcon/>,
+    },
 ];
 
 
@@ -202,6 +207,25 @@ const AdminMenuItems: IAppMenuItem[] = [
     }
 ];
 
+// Development menu - shows only accessible routes (not role-restricted)
+const AllRoutesMenuItems: IAppMenuItem[] = [
+    {
+        label: "Home",
+        link: "/me",
+        Icon: () => <HomeIcon/>,
+    },
+    {
+        label: "Dashboard",
+        link: "/me/dashboard",
+        Icon: () => <DashboardIcon/>,
+    },
+    {
+        label: "Admin Processes",
+        link: "/me/processes",
+        Icon: () => <IntegrationInstructionsIcon/>,
+    },
+];
+
 export const MENU_ITEMS_MAP: Partial<Record<MenuItemsMapKey, IAppMenuItem[]>> =
     {
         Public: publicMenuItems, // requires no authentication
@@ -212,4 +236,6 @@ export const MENU_ITEMS_MAP: Partial<Record<MenuItemsMapKey, IAppMenuItem[]>> =
         SuperAdmin: AdminMenuItems,
         Student: studentMenuItems,
         AdminAndRegistration: [],
+        // Development menu - shows all routes
+        AllRoutes: AllRoutesMenuItems,
     };

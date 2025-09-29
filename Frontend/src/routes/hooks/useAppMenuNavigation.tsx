@@ -14,7 +14,13 @@ const useAppMenuNavigation = () => {
 
     let menuItems: IAppMenuItem[] = [];
 
-    if (user) {
+    // Development mode - show all routes
+    const isDevelopmentMode = true; // Set to false in production
+
+    if (isDevelopmentMode) {
+        // Show all routes for development/testing
+        menuItems = MENU_ITEMS_MAP["AllRoutes"] ?? [];
+    } else if (user) {
         const userRole = UserRole[user.roleId] as UserRoleKey;
         menuItems = MENU_ITEMS_MAP[userRole] ?? [];
         menuItems = [...MENU_ITEMS_MAP["Shared"]!, ...(MENU_ITEMS_MAP[userRole] ?? [])];

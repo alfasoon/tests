@@ -62,12 +62,22 @@ class UserController {
   }
 
     async handleAddUser(
-    req: Request<unknown,unknown,{name:string, email:string}>,
+    req: Request<unknown,unknown,{name:string, email:string, roleId?:number}>,
     res: Response<BaseResponse>,
     next: NextFunction
   ){
     try {
-      const { name, email } = req.body;
+      const { name, email, roleId } = req.body;
+      
+      // Prevent creating users with Super Admin role (roleId 1)
+      if (roleId === 1) {
+        return res.status(403).json({
+          success: false,
+          status: 403,
+          message: "Cannot create users with Super Admin role",
+        });
+      }
+      
       const saltRounds = 10;
       const {temp, password} = await this.generateAccount('ptuk',name);
       const id = await this.addUser({
@@ -75,7 +85,7 @@ class UserController {
         password,
         email,
         saltRounds,
-        roleId:UserRoleEnum.UNI_TRAINING_OFFICER,
+        roleId: roleId || UserRoleEnum.UNI_TRAINING_OFFICER,
         name
       });
       if (id)
@@ -99,8 +109,19 @@ class UserController {
       const records = await User.findAll();
 
       const { start, limit } = req.params;
-      const parsedStart = parseInt(start, 10);
-      const parsedLimit = parseInt(limit, 10);
+      const parsedStart = parseInt(start || "0", 10);
+      const parsedLimit = parseInt(limit || "100", 10);
+      
+      // If no pagination parameters, return all records
+      if (!start && !limit) {
+        return res.json({
+          success: true,
+          status: res.statusCode,
+          message: "Users:",
+          data: records,
+        });
+      }
+      
       const paginatedData = records.slice(
         parsedStart,
         parsedStart + parsedLimit
@@ -119,13 +140,48 @@ class UserController {
   async deleteUserByPK(req: Request, res: Response) {
     try {
       let { username } = req.params;
+      
+      // Check if user exists and prevent super admin deletion
+      const user = await User.findOne({ where: { username } });
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          status: 404,
+          message: "User not found",
+        });
+      }
+
+      if (user.roleId === 1) {
+        return res.status(403).json({
+          success: false,
+          status: 403,
+          message: "Super admin cannot be deleted",
+        });
+      }
+
       const deletedUser = await User.destroy({
         where: { username },
       });
-      if (!deletedUser) return res.json("something went wrong");
-      return res.json("success");
+      
+      if (!deletedUser) {
+        return res.status(500).json({
+          success: false,
+          status: 500,
+          message: "Failed to delete user",
+        });
+      }
+      
+      return res.json({
+        success: true,
+        status: 200,
+        message: "User deleted successfully",
+      });
     } catch (e) {
-      return res.json({ msg: "fail to read", status: 500, route: "/read" });
+      return res.status(500).json({
+        success: false,
+        status: 500,
+        message: "Internal server error",
+      });
     }
   }
 
@@ -263,5 +319,49 @@ class UserController {
       next(err);
     }
   };
+
+  async updateUser(
+    req: Request<{ username: string }, unknown, { name?: string; email?: string; roleId?: number }>,
+    res: Response<BaseResponse>,
+    next: NextFunction
+  ) {
+    try {
+      const { username } = req.params;
+      const { name, email, roleId } = req.body;
+
+      // Prevent updating super admin
+      const existingUser = await User.findOne({ where: { username } });
+      if (!existingUser) {
+        return res.status(404).json({
+          success: false,
+          status: 404,
+          message: "User not found",
+        });
+      }
+
+      if (existingUser.roleId === 1) {
+        return res.status(403).json({
+          success: false,
+          status: 403,
+          message: "Super admin cannot be updated",
+        });
+      }
+
+      const updateData: any = {};
+      if (name) updateData.name = name;
+      if (email) updateData.email = email;
+      if (roleId && roleId !== 1) updateData.roleId = roleId; // Prevent setting super admin role
+
+      await User.update(updateData, { where: { username } });
+
+      return res.json({
+        success: true,
+        status: res.statusCode,
+        message: "User updated successfully",
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 export default new UserController();
